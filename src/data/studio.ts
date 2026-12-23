@@ -38,6 +38,12 @@ export type CreativeCapability = {
   description: string;
 };
 
+export type WorkshopPost = {
+  meta: string;
+  title: string;
+  embedUrl: string;
+};
+
 export const projectGroups: Record<ProjectCategory, readonly Project[]> = {
   branding: [
     {
@@ -189,6 +195,24 @@ export const creativeCapabilities: readonly CreativeCapability[] = [
     number: "04",
     title: "Digital creative",
     description: "Designing engaging digital experiences and visual content.",
+  },
+];
+
+export const workshopPosts: readonly WorkshopPost[] = [
+  {
+    meta: "01 / 03 · IOT & EMBEDDED SYSTEMS",
+    title: "DAMNEX Workshop Post 1",
+    embedUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7478672892830896128?collapsed=1",
+  },
+  {
+    meta: "02 / 03 · PROTOTYPING & MAKING",
+    title: "DAMNEX Workshop Post 2",
+    embedUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7538248846771003392?collapsed=1",
+  },
+  {
+    meta: "03 / 03 · ROBOTICS & AUTOMATION",
+    title: "DAMNEX Workshop Post 3",
+    embedUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7541441356125224960?collapsed=1",
   },
 ];
 

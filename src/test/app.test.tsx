@@ -10,6 +10,26 @@ describe("DAMNEX studio application", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/IDEAS DESERVE/i);
     expect(screen.getByText(/THOUGHTFULLY/i)).toBeInTheDocument();
     expect(screen.getByText(/THREE DISCIPLINES\./i)).toBeInTheDocument();
+    expect(screen.getByText(/SHARING WHAT WE BUILD\./i)).toBeInTheDocument();
+    expect(screen.getByTitle("DAMNEX Workshop Post 1")).toHaveAttribute(
+      "src",
+      "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7478672892830896128?collapsed=1",
+    );
+    expect(screen.getByTitle("DAMNEX Workshop Post 2")).toHaveAttribute(
+      "src",
+      "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7538248846771003392?collapsed=1",
+    );
+    expect(screen.getByTitle("DAMNEX Workshop Post 3")).toHaveAttribute(
+      "src",
+      "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7541441356125224960?collapsed=1",
+    );
+    expect(screen.getByRole("link", { name: /INVITE US FOR A SESSION/i })).toHaveAttribute(
+      "href",
+      "#contact",
+    );
+    expect(screen.getByText(/06 —/)).toBeInTheDocument();
+    expect(screen.getByText(/08 —/)).toBeInTheDocument();
+    expect(screen.getByText(/09 —/)).toBeInTheDocument();
     expect(screen.getByText(/DHEENADHAYALAN M\./i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
       "href",

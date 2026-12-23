@@ -12,7 +12,7 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
       <div className="contact-section__line contact-section__line--one" aria-hidden="true" />
       <div className="contact-section__line contact-section__line--two" aria-hidden="true" />
       <div className="container contact-section__inner">
-        <SectionLabel number="08" label="Let’s create something" light />
+        <SectionLabel number="09" label="Let’s create something" light />
         <div className="contact-section__content">
           <h2 id="contact-title">
             HAVE AN IDEA

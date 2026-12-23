@@ -304,6 +304,190 @@
   transform: translate(0, 0);
 }
 
+/* Workshops & Outreach Section */
+.workshops-section {
+  position: relative;
+  min-height: calc(100vh - var(--nav-height));
+  padding-block: clamp(36px, 5vh, 64px);
+  overflow: hidden;
+  background: #070d19;
+  border-top: 1px solid oklch(0.75 0.14 230 / 14%);
+  color: var(--white);
+}
+
+.workshops-section__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(to right, oklch(0.75 0.08 232 / 10%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.75 0.08 232 / 10%) 1px, transparent 1px);
+  background-position: center top;
+  background-size: 72px 72px;
+  pointer-events: none;
+}
+
+.workshops-section__glow {
+  position: absolute;
+  top: -120px;
+  right: 8%;
+  width: clamp(320px, 42vw, 580px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(0 168 255 / 14%), transparent 68%);
+  pointer-events: none;
+}
+
+.workshops-section__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.workshops-section__header {
+  margin-bottom: clamp(22px, 3vh, 34px);
+}
+
+.workshops-section__eyebrow {
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.workshops-section__num {
+  color: #00a8ff;
+}
+
+.workshops-section__sublabel {
+  padding-left: 14px;
+  border-left: 1px solid oklch(0.75 0.06 240 / 28%);
+  color: oklch(0.72 0.024 244);
+}
+
+.workshops-section__heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 40px;
+}
+
+.workshops-section__heading-row .display-heading {
+  font-size: clamp(30px, 4vw, 56px);
+}
+
+.workshops-section__lead {
+  max-width: 470px;
+  margin: 0;
+  color: oklch(0.79 0.022 244);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.workshops-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 24px);
+}
+
+.workshop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid oklch(0.75 0.08 238 / 22%);
+  background: linear-gradient(180deg, rgb(12 22 42 / 86%), rgb(7 13 25 / 95%));
+  transition:
+    border-color 220ms ease,
+    box-shadow 240ms ease,
+    transform 240ms ease;
+}
+
+.workshop-card::before,
+.workshop-card::after {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: #00a8ff;
+  border-style: solid;
+  content: "";
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.workshop-card::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.workshop-card::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.workshop-card:hover {
+  border-color: rgb(0 168 255 / 62%);
+  box-shadow: 0 18px 42px rgb(0 168 255 / 12%);
+  transform: translateY(-2px);
+}
+
+.workshop-card:hover::before,
+.workshop-card:hover::after {
+  opacity: 1;
+}
+
+.workshop-card__meta {
+  color: #00a8ff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.workshop-card__frame {
+  overflow: hidden;
+  border: 1px solid oklch(0.78 0.05 240 / 16%);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.workshop-card__embed {
+  display: block;
+  width: 100%;
+  height: 626px;
+  border: 0;
+}
+
+.workshops-ticker {
+  margin-top: clamp(22px, 3vh, 32px);
+  padding-block: 14px;
+  border-top: 1px solid oklch(0.75 0.08 238 / 22%);
+  border-bottom: 1px solid oklch(0.75 0.08 238 / 22%);
+}
+
+.workshops-ticker__text {
+  margin: 0;
+  color: oklch(0.76 0.024 244);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.workshops-ticker__cta {
+  color: #00a8ff;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.workshops-ticker__cta:hover {
+  color: var(--light-blue);
+}
+
 /* About Section */
 .about-section {
   display: flex;

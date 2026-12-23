@@ -11,6 +11,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { IntroSection } from "@/components/sections/IntroSection";
 import { ResearchSection } from "@/components/sections/ResearchSection";
 import { WorkSection } from "@/components/sections/WorkSection";
+import { WorkshopsSection } from "@/components/sections/WorkshopsSection";
 import { ContactDialog } from "@/components/ui/ContactDialog";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import type { ProjectCategory } from "@/data/studio";
@@ -82,6 +83,7 @@ export function App() {
         />
         <AboutSection />
         <FounderSection />
+        <WorkshopsSection />
         <ContactSection onOpenContact={() => handleOpenContact()} />
       </main>
 
