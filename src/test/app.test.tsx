@@ -37,7 +37,7 @@ describe("DAMNEX studio application", () => {
     );
     expect(screen.getByRole("link", { name: /More — open Dheenadhayalan portfolio/i })).toHaveAttribute(
       "href",
-      "https://dheenadhayalan.vercel.app/",
+      "https://dheenadhayalan.damnex.online/",
     );
     expect(screen.queryByText(/FIG\. 01/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/IDEAS IN MOTION/i)).not.toBeInTheDocument();

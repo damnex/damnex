@@ -89,7 +89,7 @@ export const projectGroups: Record<ProjectCategory, readonly Project[]> = {
         "Personal developer and designer identity highlighting engineering, creative tools, and DAMNEX.",
       art: "portfolio",
       image: portfolioImg,
-      url: "https://dheenadhayalan.vercel.app/",
+      url: "https://dheenadhayalan.damnex.online/",
     },
   ],
   rnd: [

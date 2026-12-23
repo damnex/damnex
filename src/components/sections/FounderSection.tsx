@@ -103,7 +103,7 @@ export function FounderSection() {
 
               <a
                 className="founder-portrait__more"
-                href="https://dheenadhayalan.vercel.app/"
+                href="https://dheenadhayalan.damnex.online/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="More — open Dheenadhayalan portfolio"
