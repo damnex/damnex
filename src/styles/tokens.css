@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --radius: 0.25rem;
+  --nav-height: 58px;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --navy: oklch(0.16 0.032 255);
+  --navy-2: oklch(0.2 0.038 255);
+  --surface: oklch(0.25 0.045 255);
+  --blue: oklch(0.56 0.2 255);
+  --electric: oklch(0.62 0.22 253);
+  --cyan: oklch(0.75 0.15 229);
+  --light-blue: oklch(0.85 0.11 224);
+  --paper: oklch(0.975 0.006 248);
+  --white: oklch(0.995 0.002 250);
+  --ink: oklch(0.19 0.035 255);
+  --muted-ink: oklch(0.46 0.027 250);
+  --rule-light: oklch(0.85 0.018 248);
+  --rule-dark: oklch(0.44 0.03 255 / 55%);
+}

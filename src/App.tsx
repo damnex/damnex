@@ -1,0 +1,99 @@
+import { useState } from "react";
+
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { DisciplinesSection } from "@/components/sections/DisciplinesSection";
+import { FounderSection } from "@/components/sections/FounderSection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { IntroSection } from "@/components/sections/IntroSection";
+import { ResearchSection } from "@/components/sections/ResearchSection";
+import { WorkSection } from "@/components/sections/WorkSection";
+import { ContactDialog } from "@/components/ui/ContactDialog";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import type { ProjectCategory } from "@/data/studio";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+
+export function App() {
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("branding");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactTopic, setContactTopic] = useState<string | undefined>(undefined);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const { scrollToWorkStep, isProgrammaticScroll } = useSmoothScroll({
+    locked: contactOpen || menuOpen,
+  });
+
+  const handleSelectCategory = (category: ProjectCategory) => {
+    setActiveCategory(category);
+    setActiveIndex(0);
+    scrollToWorkStep(0);
+  };
+
+  const handleJumpToWorkStep = (index: number) => {
+    setActiveIndex(index);
+    scrollToWorkStep(index);
+  };
+
+  const handleSelectProject = (category: ProjectCategory, index: number) => {
+    setActiveCategory(category);
+    setActiveIndex(index);
+    window.requestAnimationFrame(() => scrollToWorkStep(index));
+  };
+
+  const handleOpenContact = (topic?: string) => {
+    setContactTopic(topic);
+    setContactOpen(true);
+  };
+
+  return (
+    <div className="site-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      <Navbar
+        menuOpen={menuOpen}
+        onMenuOpenChange={setMenuOpen}
+        onOpenContact={handleOpenContact}
+      />
+
+      <main id="main-content">
+        <HeroSection onOpenContact={() => handleOpenContact()} />
+        <IntroSection />
+        <DisciplinesSection />
+        <WorkSection
+          activeCategory={activeCategory}
+          activeIndex={activeIndex}
+          onSelectCategory={handleSelectCategory}
+          onSelectIndex={setActiveIndex}
+          onJumpToStep={handleJumpToWorkStep}
+          isProgrammaticScroll={isProgrammaticScroll}
+          onAskAboutProject={handleOpenContact}
+        />
+        <ResearchSection
+          onSelectResearchProject={(index) => handleSelectProject("rnd", index)}
+        />
+        <CapabilitiesSection
+          onSelectCreativeProject={(index) => handleSelectProject("branding", index)}
+        />
+        <AboutSection />
+        <FounderSection />
+        <ContactSection onOpenContact={() => handleOpenContact()} />
+      </main>
+
+      <Footer />
+
+      <ContactDialog
+        open={contactOpen}
+        initialTopic={contactTopic}
+        onClose={() => setContactOpen(false)}
+      />
+
+      <CustomCursor />
+    </div>
+  );
+}
