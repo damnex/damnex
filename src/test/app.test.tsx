@@ -36,12 +36,6 @@ describe("DAMNEX studio application", () => {
       "mailto:damnex.tech@gmail.com",
     );
     expect(screen.getByText(/© 2026 Damnex\. All rights reserved\./i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Privacy Policy" }));
-    expect(screen.getByRole("dialog", { name: "Privacy Policy" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Close Privacy Policy" }));
-    fireEvent.click(screen.getByRole("button", { name: "Terms of Service" }));
-    expect(screen.getByRole("dialog", { name: "Terms of Service" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Close Terms of Service" }));
     expect(screen.getByText(/DHEENADHAYALAN M\./i)).toBeInTheDocument();
     const linkedInLinks = screen.getAllByRole("link", { name: /LinkedIn/i });
     expect(linkedInLinks.length).toBeGreaterThanOrEqual(1);
@@ -139,5 +133,40 @@ describe("DAMNEX studio application", () => {
     expect(
       screen.queryByRole("navigation", { name: /Mobile navigation/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it("renders standalone /privacy and /terms routes with Back to Home", () => {
+    window.history.pushState({}, "", "/privacy");
+    const { unmount } = render(<App />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Privacy Policy" })).toBeInTheDocument();
+    expect(screen.getByText(/do not sell or rent user data/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Back to Home/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "damnex.tech@gmail.com" })).toHaveAttribute(
+      "href",
+      "mailto:damnex.tech@gmail.com",
+    );
+    unmount();
+
+    window.history.pushState({}, "", "/terms");
+    const termsView = render(<App />);
+    expect(screen.getByRole("heading", { level: 1, name: "Terms of Service" })).toBeInTheDocument();
+    expect(screen.getByText(/intellectual property of Damnex/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Back to Home/i })).toHaveAttribute("href", "/");
+    termsView.unmount();
+
+    window.history.pushState({}, "", "/");
+  });
+
+  it("opens Privacy Policy and Terms of Service modals from footer", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Privacy Policy" }));
+    expect(screen.getByRole("dialog", { name: "Privacy Policy" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close Privacy Policy" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Terms of Service" }));
+    expect(screen.getByRole("dialog", { name: "Terms of Service" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close Terms of Service" }));
   });
 });
