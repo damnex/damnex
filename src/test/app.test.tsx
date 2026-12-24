@@ -30,11 +30,27 @@ describe("DAMNEX studio application", () => {
     expect(screen.getByText(/06 —/)).toBeInTheDocument();
     expect(screen.getByText(/08 —/)).toBeInTheDocument();
     expect(screen.getByText(/09 —/)).toBeInTheDocument();
-    expect(screen.getByText(/DHEENADHAYALAN M\./i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
+    expect(screen.getByText(/Tiruchirappalli, Tamil Nadu, India/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "damnex.tech@gmail.com" })).toHaveAttribute(
       "href",
-      "https://www.linkedin.com/in/dheenadhayalan-muruganantham/",
+      "mailto:damnex.tech@gmail.com",
     );
+    expect(screen.getByText(/© 2026 Damnex\. All rights reserved\./i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Privacy Policy" }));
+    expect(screen.getByRole("dialog", { name: "Privacy Policy" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close Privacy Policy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Terms of Service" }));
+    expect(screen.getByRole("dialog", { name: "Terms of Service" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close Terms of Service" }));
+    expect(screen.getByText(/DHEENADHAYALAN M\./i)).toBeInTheDocument();
+    const linkedInLinks = screen.getAllByRole("link", { name: /LinkedIn/i });
+    expect(linkedInLinks.length).toBeGreaterThanOrEqual(1);
+    for (const link of linkedInLinks) {
+      expect(link).toHaveAttribute(
+        "href",
+        "https://www.linkedin.com/in/dheenadhayalan-muruganantham/",
+      );
+    }
     expect(screen.getByRole("link", { name: /More — open Dheenadhayalan portfolio/i })).toHaveAttribute(
       "href",
       "https://dheenadhayalan.damnex.online/",

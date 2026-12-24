@@ -400,6 +400,7 @@
   }
 
   .site-footer {
+    min-height: auto;
     padding-block: 32px 24px;
   }
 
@@ -408,9 +409,11 @@
     gap: 18px 12px;
   }
 
-  .site-footer__top > p:nth-child(2) {
+  .site-footer__top > :nth-child(2) {
     grid-column: 1 / -1;
     grid-row: 2;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .site-footer__middle {

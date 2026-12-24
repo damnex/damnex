@@ -14,6 +14,7 @@ import { WorkSection } from "@/components/sections/WorkSection";
 import { WorkshopsSection } from "@/components/sections/WorkshopsSection";
 import { ContactDialog } from "@/components/ui/ContactDialog";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { LegalDialog, type LegalDoc } from "@/components/ui/LegalDialog";
 import type { ProjectCategory } from "@/data/studio";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
@@ -23,9 +24,10 @@ export function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactTopic, setContactTopic] = useState<string | undefined>(undefined);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(null);
 
   const { scrollToWorkStep, isProgrammaticScroll } = useSmoothScroll({
-    locked: contactOpen || menuOpen,
+    locked: contactOpen || menuOpen || legalDoc !== null,
   });
 
   const handleSelectCategory = (category: ProjectCategory) => {
@@ -87,13 +89,15 @@ export function App() {
         <ContactSection onOpenContact={() => handleOpenContact()} />
       </main>
 
-      <Footer />
+      <Footer onOpenLegal={setLegalDoc} />
 
       <ContactDialog
         open={contactOpen}
         initialTopic={contactTopic}
         onClose={() => setContactOpen(false)}
       />
+
+      <LegalDialog doc={legalDoc} onClose={() => setLegalDoc(null)} />
 
       <CustomCursor />
     </div>
